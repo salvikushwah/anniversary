@@ -1,0 +1,716 @@
+                                                     
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Happy 21st Anniversary | Mom & Dad 💕</title>
+    <!-- Google Fonts: Cute + Handwritten -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Fredoka+One&family=Gochi+Hand&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fff8f2 0%, #ffece4 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            color: #b85c4a;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Cute Scroll */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffe2d6;
+            border-radius: 20px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f9aa9b;
+            border-radius: 20px;
+        }
+
+        /* Floating Canvas (hearts, sparkles) */
+        #cute-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 70px 20px;
+            position: relative;
+        }
+
+        /* fade-up animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.8s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 220, 200, 0.5), rgba(255, 245, 235, 0.9));
+            border-radius: 0 0 70px 70px;
+        }
+        .hero-card {
+            background: rgba(255, 251, 245, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 45px 35px;
+            border-radius: 80px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05), 0 8px 25px rgba(255, 130, 100, 0.2);
+            border: 2px solid rgba(255, 180, 150, 0.6);
+            max-width: 850px;
+            margin: 20px;
+            animation: floatGlow 3s infinite alternate;
+        }
+        @keyframes floatGlow {
+            0% { transform: translateY(0px); box-shadow: 0 20px 30px rgba(0,0,0,0.05);}
+            100% { transform: translateY(-6px); box-shadow: 0 30px 40px rgba(255, 120, 100, 0.2);}
+        }
+        .hero h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff8a7a, #ff5e7c, #ffb37c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 18px;
+        }
+        .hero-sub {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #dc8a76;
+            margin-bottom: 30px;
+        }
+        .scroll-down {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: #f1a38b;
+            animation: bounceScroll 1.8s infinite;
+        }
+        @keyframes bounceScroll {
+            0%,100%{ transform: translateY(0); opacity: 0.6;}
+            50%{ transform: translateY(8px); opacity: 1;}
+        }
+
+        /* CAKE SECTION - FIXED: unified cake, single 21 topper, two matching candles */
+        .cake-section {
+            text-align: center;
+        }
+        .cake-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            cursor: pointer;
+        }
+        .cake-container {
+            display: inline-block;
+            position: relative;
+            background: rgba(255, 245, 235, 0.6);
+            border-radius: 70px;
+            padding: 30px 50px;
+            backdrop-filter: blur(4px);
+            transition: transform 0.3s ease;
+        }
+        .cake-3d {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            filter: drop-shadow(0 15px 20px rgba(0,0,0,0.15));
+            animation: cakeWobble 2s infinite ease;
+        }
+        /* Cake layers using emoji + styling */
+        .cake-layers {
+            font-size: 5rem;
+            line-height: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .cake-base {
+            font-size: 5rem;
+        }
+        .cake-number-topper {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: #ffdfc4;
+            padding: 5px 18px;
+            border-radius: 60px;
+            display: inline-block;
+            margin-bottom: 8px;
+            color: #db6b51;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            font-family: 'Fredoka One', cursive;
+        }
+        .candles-wrapper {
+            display: flex;
+            gap: 28px;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        .candle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: flameFlicker 0.6s infinite alternate;
+        }
+        .candle-stick {
+            font-size: 2.2rem;
+        }
+        .candle-flame {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 3px orange);
+            animation: flameFlicker 0.4s infinite alternate;
+        }
+        @keyframes flameFlicker {
+            0% { text-shadow: 0 0 2px orange; opacity: 0.9; transform: scale(0.95);}
+            100% { text-shadow: 0 0 12px rgb(255, 80, 0); opacity: 1; transform: scale(1.1);}
+        }
+        @keyframes cakeWobble {
+            0%,100%{ transform: rotate(0deg);}
+            25%{ transform: rotate(1deg);}
+            75%{ transform: rotate(-1deg);}
+        }
+        .btn-cutecake {
+            background: #ffb7ab;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: white;
+            font-size: 1rem;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 5px 0 #b1473e;
+        }
+        .btn-cutecake:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #b1473e;
+        }
+
+        /* Balloons & decor */
+        .balloon-decor {
+            background: #fffaf5;
+            border-radius: 70px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .balloon-group {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .balloon-item {
+            font-size: 3.5rem;
+            animation: floatBalloon 2.5s infinite alternate ease;
+            display: inline-block;
+        }
+        .balloon-item:nth-child(1) { animation-delay: 0s; }
+        .balloon-item:nth-child(2) { animation-delay: 0.4s; }
+        .balloon-item:nth-child(3) { animation-delay: 0.8s; }
+        .balloon-item:nth-child(4) { animation-delay: 0.2s; }
+        @keyframes floatBalloon {
+            0% { transform: translateY(0px);}
+            100% { transform: translateY(-20px);}
+        }
+        .fairy-lights {
+            font-size: 2rem;
+            letter-spacing: 10px;
+            margin: 20px 0;
+            animation: lightTwinkle 1.5s infinite;
+        }
+        @keyframes lightTwinkle {
+            0%,100%{ opacity: 0.6; text-shadow: 0 0 2px gold;}
+            50%{ opacity: 1; text-shadow: 0 0 10px #ffc107;}
+        }
+
+        /* polaroid memories */
+        .polaroid-grid {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .polaroid {
+            background: #fffef7;
+            padding: 16px 16px 22px 16px;
+            border-radius: 28px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.08);
+            transition: transform 0.4s, rotate 0.3s;
+            width: 260px;
+            rotate: -1deg;
+            position: relative;
+        }
+        .polaroid:nth-child(even) { rotate: 2deg; }
+        .polaroid:hover {
+            transform: scale(1.03) rotate(0deg);
+            box-shadow: 0 25px 35px rgba(0,0,0,0.12);
+        }
+        .polaroid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 20px;
+            background: #f3ddd2;
+        }
+        .doodle-sticker {
+            position: absolute;
+            font-size: 1.5rem;
+            bottom: -8px;
+            right: -12px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            animation: bounceHeart 1s infinite;
+        }
+        @keyframes bounceHeart {
+            0%,100%{ transform: scale(1);}
+            50%{ transform: scale(1.15);}
+        }
+
+        /* couple silhouette dancing */
+        .couple-dance {
+            text-align: center;
+            background: #fff7f0;
+            border-radius: 80px;
+            padding: 50px 20px;
+            margin: 20px 0;
+        }
+        .dance-animation {
+            font-size: 5rem;
+            display: inline-block;
+            animation: swayDance 1.4s infinite alternate;
+        }
+        @keyframes swayDance {
+            0% { transform: rotate(-5deg) translateX(-5px);}
+            100% { transform: rotate(5deg) translateX(5px);}
+        }
+        .cute-couple-text {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-top: 20px;
+            color: #e3947e;
+        }
+
+        /* sweet message */
+        .message-card {
+            background: #fffaf0;
+            border-radius: 70px;
+            padding: 55px 35px;
+            max-width: 750px;
+            margin: 0 auto;
+            border: 3px solid #ffddce;
+            text-align: center;
+        }
+        .hand-message {
+            font-family: 'Gochi Hand', cursive;
+            font-size: 1.9rem;
+            color: #dd8270;
+            line-height: 1.4;
+        }
+
+        /* final celebration screen */
+        .final-screen {
+            background: linear-gradient(145deg, #ffe4d6, #fff2ea);
+            border-radius: 70px;
+            margin: 40px 20px;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .final-glowing-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: #ed8b75;
+            margin: 20px 0;
+            text-shadow: 0 0 6px #ffd0bd;
+        }
+        .final-love {
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        /* music button */
+        .music-cute {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: rgba(255, 240, 230, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 10px 20px;
+            z-index: 999;
+            border: 1px solid #ffc2ad;
+            cursor: pointer;
+            font-weight: 600;
+            color: #c76754;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.8rem;
+            color: #cfaa9b;
+        }
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2rem; }
+            .hand-message { font-size: 1.4rem; }
+            .final-glowing-text { font-size: 1.8rem; }
+            .cake-container { padding: 20px 20px; }
+            .cake-layers { font-size: 3.5rem; }
+            .cake-base { font-size: 3.5rem; }
+        }
+        button {
+            font-family: 'Quicksand', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="cute-canvas"></canvas>
+
+<!-- Background Music (cute instrumental) -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+</audio>
+<div class="music-cute" id="musicToggle">
+    <i class="fas fa-heart" id="musicIcon" style="color:#ff9090;"></i> <span>🎵 Love melody</span>
+</div>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-card fade-up">
+            <h1>Happy 21st Wedding Anniversary Mom & Dad ❤️</h1>
+            <div class="hero-sub">21 years of love, laughter, memories & togetherness</div>
+            <div class="scroll-down">
+                <i class="fas fa-chevron-down"></i> scroll for joy <i class="fas fa-heart" style="font-size: 12px;"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cake Cutting Celebration - FIXED: Beautiful unified cake with "21" topper & two matching candles -->
+    <section class="cake-section">
+        <div class="container">
+            <h2 class="fade-up" style="font-family:'Fredoka One'; color:#ed927e;">🎂 Time to celebrate the sweetest love story 🎂</h2>
+            <div class="cake-wrapper fade-up" id="cakeArea">
+                <div class="cake-container">
+                    <div class="cake-3d">
+                        <!-- Candles above cake - two matching candles -->
+                        <div class="candles-wrapper">
+                            <div class="candle">
+                                <div class="candle-flame">🔥</div>
+                                <div class="candle-stick">🕯️</div>
+                            </div>
+                            <div class="candle">
+                                <div class="candle-flame">🔥</div>
+                                <div class="candle-stick">🕯️</div>
+                            </div>
+                        </div>
+                        <!-- Cake layers with emoji (beautiful 3-tier look) -->
+                        <div class="cake-layers">
+                            <div>🎂</div>
+                        </div>
+                        <!-- "21" topper badge placed elegantly on cake -->
+                        <div class="cake-number-topper">
+                            🎀 21 🎀
+                        </div>
+                        <!-- Extra frosting hearts -->
+                        <div style="font-size: 1.2rem; margin-top: 6px;">❤️✨❤️</div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-cutecake fade-up" id="cutCakeBtn">🍬 Cut the Cake 🎂</button>
+        </div>
+    </section>
+
+    <!-- Balloons & Decorations -->
+    <section class="balloon-decor">
+        <div class="container">
+            <div class="balloon-group fade-up">
+                <div class="balloon-item">🎈🎈🎈</div>
+                <div class="balloon-item">🎀🎀</div>
+                <div class="balloon-item">🌸🌸</div>
+                <div class="balloon-item">🎈🎈</div>
+            </div>
+            <div class="fairy-lights fade-up">✨ ✨ ✨ ✨ ✨ ✨</div>
+            <div class="fade-up"><i class="fas fa-heart" style="color:#ff9e8a; font-size: 1.8rem; margin:0 5px; animation: bounceHeart 1s infinite;"></i> <i class="fas fa-star" style="color:#ffcf9a;"></i> <i class="fas fa-heart" style="color:#ff9e8a; font-size:1.8rem;"></i></div>
+        </div>
+    </section>
+
+    <!-- Photo Memories (2-3 pics Polaroid) -->
+    <section>
+        <div class="container">
+            <h2 class="fade-up" style="text-align:center; font-family:'Fredoka One'; color:#ea917c;">📸 Sweetest Polaroid Memories 💖</h2>
+            <div class="polaroid-grid">
+                <div class="polaroid fade-up">
+                    <img src="WhatsApp Image 2026-05-21 at 9.05.21 PM.jpeg" alt="parents love">
+                    <div class="doodle-sticker">🌸❤️</div>
+                </div>
+                <div class="polaroid fade-up">
+                    <img src="x.jpeg" alt="family joy">
+                    <div class="doodle-sticker">⭐💕</div>
+                </div>
+                <div class="polaroid fade-up">
+                    <img src="ty.jpeg" alt="candid laughing">
+                    <div class="doodle-sticker">🎀💖</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Couple Dancing / Celebration -->
+    <section class="couple-dance">
+        <div class="container fade-up">
+            <div class="dance-animation">💃🕺</div>
+            <div class="cute-couple-text">Still the cutest couple after 21 years 💕</div>
+            <div><i class="fas fa-heart" style="color:#f7a08b; animation: heartbeat 1.3s infinite;"></i></div>
+        </div>
+    </section>
+
+    <!-- Sweet Message -->
+    <section>
+        <div class="container fade-up">
+            <div class="message-card">
+                <div class="hand-message">
+                    💌 Thank you for filling our home with love, happiness, and beautiful memories ❤️
+                </div>
+                <i class="fas fa-heart" style="color:#e7917c; font-size:2rem; margin-top:25px;"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Celebration Screen -->
+    <section class="final-screen">
+        <div class="final-glowing-text fade-up">Forever Our Favorite Love Story 💖</div>
+        <div class="final-love fade-up">Happy 21st Anniversary</div>
+        <button id="finalCelebrationBtn" class="btn-cutecake" style="margin-top: 35px;">🎆 Let's Celebrate 🎆</button>
+    </section>
+    <footer>made with all our heart for the sweetest parents ever 💐</footer>
+</main>
+
+<script>
+    // ----- Canvas hearts & sparkles (cute background) -----
+    const canvas = document.getElementById('cute-canvas');
+    let ctx = canvas.getContext('2d');
+    let elements = [];
+    let w, h;
+
+    function resizeCanvas() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
+    }
+    class CuteFloat {
+        constructor() {
+            this.x = Math.random() * w;
+            this.y = Math.random() * h;
+            this.type = Math.random() > 0.5 ? '❤️' : (Math.random() > 0.6 ? '✨' : '⭐');
+            this.size = 12 + Math.random() * 18;
+            this.speedY = 0.3 + Math.random() * 0.8;
+            this.speedX = (Math.random() - 0.5) * 0.2;
+            this.opacity = 0.3 + Math.random() * 0.5;
+        }
+        update() {
+            this.y -= this.speedY;
+            this.x += this.speedX;
+            if(this.y < -40) {
+                this.y = h + 30;
+                this.x = Math.random() * w;
+            }
+            if(this.x > w + 30) this.x = -30;
+            if(this.x < -30) this.x = w + 30;
+        }
+        draw() {
+            ctx.font = `${this.size}px "Segoe UI Emoji"`;
+            ctx.fillStyle = `rgba(255, 140, 120, ${this.opacity * 0.7})`;
+            ctx.shadowBlur = 4;
+            ctx.shadowColor = "#ffbfa5";
+            ctx.fillText(this.type, this.x, this.y);
+        }
+    }
+    function initFloaters(count = 48) {
+        elements = [];
+        for(let i=0;i<count;i++) elements.push(new CuteFloat());
+    }
+    function animateFloaters() {
+        if(!ctx) return;
+        ctx.clearRect(0,0,w,h);
+        for(let e of elements) {
+            e.update();
+            e.draw();
+        }
+        requestAnimationFrame(animateFloaters);
+    }
+    window.addEventListener('resize', () => {
+        resizeCanvas();
+        initFloaters(55);
+    });
+    resizeCanvas();
+    initFloaters(60);
+    animateFloaters();
+
+    // fade-up observer
+    const fades = document.querySelectorAll('.fade-up');
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.2 });
+    fades.forEach(el => obs.observe(el));
+
+    // Cake cut confetti & hearts burst (fixed cake cut effect)
+    const cutBtn = document.getElementById('cutCakeBtn');
+    const finalBtn = document.getElementById('finalCelebrationBtn');
+    
+    function burstConfettiCake() {
+        // Celebration burst when cutting the cake
+        canvasConfetti({ particleCount: 180, spread: 75, origin: { y: 0.6 }, colors: ['#ffa3a0', '#ffc8a2', '#ffb7b0', '#fdd0b5'], startVelocity: 20, decay: 0.9 });
+        canvasConfetti({ particleCount: 80, spread: 55, origin: { y: 0.65, x: 0.3 }, colors: ['#ff9e8f', '#ffb47b'] });
+        canvasConfetti({ particleCount: 80, spread: 55, origin: { y: 0.65, x: 0.7 }, colors: ['#ffafc2', '#ffe0a3'] });
+        // add floating hearts
+        for(let i=0;i<28;i++) {
+            let heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.bottom = '0px';
+            heart.style.fontSize = (20 + Math.random() * 24) + 'px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '9999';
+            heart.style.transition = 'all 2.2s ease-out';
+            heart.style.opacity = '0.9';
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.style.transform = `translateY(-${window.innerHeight}px) translateX(${(Math.random() - 0.5)*90}px)`;
+                heart.style.opacity = '0';
+                setTimeout(() => heart.remove(), 2300);
+            }, 10);
+        }
+        // additional sparkles
+        for(let s=0; s<15; s++) {
+            let spark = document.createElement('div');
+            spark.innerHTML = '✨';
+            spark.style.position = 'fixed';
+            spark.style.left = Math.random() * window.innerWidth + 'px';
+            spark.style.top = Math.random() * window.innerHeight + 'px';
+            spark.style.fontSize = (18 + Math.random() * 20) + 'px';
+            spark.style.pointerEvents = 'none';
+            spark.style.zIndex = '9999';
+            spark.style.transition = 'all 1.2s ease';
+            spark.style.opacity = '1';
+            document.body.appendChild(spark);
+            setTimeout(() => {
+                spark.style.opacity = '0';
+                spark.style.transform = 'scale(2)';
+                setTimeout(() => spark.remove(), 1200);
+            }, 20);
+        }
+    }
+    
+    function finalBigCelebration() {
+        canvasConfetti({ particleCount: 280, spread: 130, origin: { y: 0.5 }, startVelocity: 30, colors: ['#ffa5a0', '#ffc8a2', '#ffb7b0', '#ffe0b5'], decay: 0.9 });
+        canvasConfetti({ particleCount: 120, spread: 90, origin: { y: 0.7, x: 0.2 }, angle: 60 });
+        canvasConfetti({ particleCount: 120, spread: 90, origin: { y: 0.7, x: 0.8 }, angle: 120 });
+        for(let i=0;i<50;i++) {
+            let star = document.createElement('div');
+            star.innerHTML = ['✨','💖','⭐','🎈','❤️','🌸'][Math.floor(Math.random()*6)];
+            star.style.position = 'fixed';
+            star.style.left = Math.random() * window.innerWidth + 'px';
+            star.style.top = '0px';
+            star.style.fontSize = (18 + Math.random() * 28) + 'px';
+            star.style.pointerEvents = 'none';
+            star.style.zIndex = '9999';
+            star.style.transition = 'all 2.8s ease';
+            document.body.appendChild(star);
+            setTimeout(() => {
+                star.style.transform = `translateY(${window.innerHeight}px) rotate(360deg)`;
+                star.style.opacity = '0';
+                setTimeout(() => star.remove(), 2900);
+            }, 20);
+        }
+    }
+    cutBtn.addEventListener('click', burstConfettiCake);
+    finalBtn.addEventListener('click', finalBigCelebration);
+    
+    // initial welcome confetti
+    setTimeout(() => {
+        canvasConfetti({ particleCount: 70, spread: 55, origin: { y: 0.7 }, colors: ['#ffbc9a', '#ffd2b5'] });
+    }, 500);
+
+    // Music toggle
+    const music = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicIcon = document.getElementById('musicIcon');
+    let isPlaying = false;
+    function playMusic() {
+        music.play().then(() => {
+            isPlaying = true;
+            musicIcon.classList.remove('fa-heart');
+            musicIcon.classList.add('fa-music');
+        }).catch(e=>console.log("interaction needed"));
+    }
+    musicToggle.addEventListener('click', () => {
+        if(isPlaying) {
+            music.pause();
+            isPlaying = false;
+            musicIcon.classList.remove('fa-music');
+            musicIcon.classList.add('fa-heart');
+        } else {
+            playMusic();
+        }
+    });
+    document.body.addEventListener('click', function firstClick() {
+        if(!isPlaying) playMusic();
+        document.body.removeEventListener('click', firstClick);
+    }, { once: true });
+    
+    // extra heartbeat style
+    const style = document.createElement('style');
+    style.textContent = `@keyframes heartbeat { 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.2);}} .heartbeat { animation: heartbeat 1s infinite; }`;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>
+```
